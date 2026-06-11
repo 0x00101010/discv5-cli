@@ -1,4 +1,4 @@
-use discv5::{enr, ConfigBuilder, Discv5, ListenConfig};
+use discv5::{enr, Discv5, ListenConfig};
 use std::{
     convert::TryInto,
     net::{IpAddr, SocketAddrV4, SocketAddrV6},
@@ -59,7 +59,7 @@ pub async fn run(server: &Server) {
 
     log::info!("Server listening on {:?}", listen_config);
     // Build the discv5 server using a default config
-    let config = ConfigBuilder::new(listen_config)
+    let config = crate::base_v0_config_builder(listen_config)
         .request_timeout(Duration::from_secs(3))
         .vote_duration(Duration::from_secs(120))
         .enr_peer_update_min(peer_update_min.try_into().unwrap())

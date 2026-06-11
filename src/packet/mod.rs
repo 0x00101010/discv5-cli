@@ -15,7 +15,11 @@ pub fn decode(decode: &Decode) {
 
     log::info!("Using decoding node id: {}", node_id);
 
-    match discv5::packet::Packet::decode(&node_id, Default::default(), &packet_bytes) {
+    match discv5::packet::Packet::decode(
+        &node_id,
+        crate::base_v0_protocol_identity(),
+        &packet_bytes,
+    ) {
         Ok(p) => log::info!("Packet decoded: {:?}", p),
         Err(e) => log::error!("Packet failed to be decoded. Error: {:?}", e),
     }

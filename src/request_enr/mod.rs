@@ -35,7 +35,7 @@ pub async fn run(req: &RequestEnr) {
         .unwrap();
 
     // Construct the discv5 service
-    let config = discv5::ConfigBuilder::new(listen_config).build();
+    let config = crate::base_v0_config_builder(listen_config).build();
     let mut discv5: discv5::Discv5 = discv5::Discv5::new(enr, enr_key, config).unwrap();
 
     // Start the server
